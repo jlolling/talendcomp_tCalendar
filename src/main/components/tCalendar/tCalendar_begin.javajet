@@ -50,8 +50,8 @@
 		throw e;
 	}
 	int count_<%=cid%> = 0;
-<%  if (outgoingConnName != null) { %>
 	while (<%=cid%>.nextDay()) {
+<%  if (outgoingConnName != null) { %>
 		<%=outgoingConnName%>.DATE_AS_INT = <%=cid%>.getCurrentDateAsInt();
 		<%=outgoingConnName%>.DATE_AS_DATE = <%=cid%>.getCurrentDate();
 		<%=outgoingConnName%>.DAY_OF_YEAR_AS_INT = <%=cid%>.getCurrentDayOfYear();
