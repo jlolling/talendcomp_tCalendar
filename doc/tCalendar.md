@@ -2,7 +2,7 @@
 
 Talend input component that generates the rows of a calendar table (a date dimension for a data warehouse): one record per day in its output flow, with week, month, quarter and fiscal year attributes and localized names.
 
-> **Applies to:** component version 1.5 (`pom.xml`), code state December 2026.
+> **Applies to:** component version 1.6 (`pom.xml`), code state December 2026.
 
 ## Contents
 
@@ -127,4 +127,5 @@ An invalid start, end or fiscal year start date or locale setting stops the job 
 
 | Version | Changes |
 |---|---|
+| 1.6 | Palette name (`LONG_NAME`) is *Calendar Table Generator* (German: *Kalendertabellen-Generator*, French: *Générateur de table calendrier*), was *Calendar Utility*. |
 | 1.5 | `WEEK_END_DATE` is the last day of the week (was the first day of the next week). `IS_LAST_DAY_OF_MONTH` is `true` on December 31st (was `false`). The fiscal year start accepts `"MM-dd"` and `"dd.MM."` (`"03-01"` was read as December 1st). The job compiles without an output connection. Java 17. |

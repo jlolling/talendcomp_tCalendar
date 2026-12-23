@@ -3,7 +3,7 @@
   <groupId>de.jlo.talendcomp</groupId>
   <artifactId>jlo-talendcomp-calendar</artifactId>
   <name>calendar</name>
-  <version>1.5</version>
+  <version>1.6</version>
 
 	<dependencies>
 		<dependency>
