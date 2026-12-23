@@ -19,12 +19,17 @@ import java.text.DateFormatSymbols;
 import java.util.Calendar;
 import java.util.Date;
 import java.util.Locale;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 public class CalendarBuilder {
+
+	private static final Pattern MONTH_DAY_PATTERN = Pattern.compile("(\\d{1,2})-(\\d{1,2})");
+	private static final Pattern DAY_MONTH_PATTERN = Pattern.compile("(\\d{1,2})\\.(\\d{1,2})\\.?");
 	
 	private Date startDate;
 	private Calendar endCal;
-	private Locale locale = null;
+	private Locale locale = Locale.getDefault();
 	private boolean firstLoop = true;
 	private Calendar currentCal;
 	private Calendar tomorrowCal;
@@ -255,7 +260,7 @@ public class CalendarBuilder {
 		checkInit();
 		helperCal.setTime(currentCal.getTime());
 		helperCal.set(Calendar.DAY_OF_WEEK, helperCal.getFirstDayOfWeek());
-		helperCal.add(Calendar.DAY_OF_YEAR, 7);
+		helperCal.add(Calendar.DAY_OF_YEAR, 6);
 		return helperCal.getTime();
 	}
 
@@ -306,10 +311,32 @@ public class CalendarBuilder {
 		setStartDate(GenericDateUtil.parseDate(startDate));
 	}
 	
+	/**
+	 * Sets the first day of the fiscal year. Only month and day are used.
+	 * @param date a complete date (e.g. "2000-04-01", "01.04.2000") or month and day
+	 * only as "MM-dd" (e.g. "04-01") or "dd.MM." (e.g. "01.04.")
+	 * @throws Exception if the date cannot be parsed
+	 */
 	public void setFinancialYearStartDate(String date) throws Exception {
 		this.financialYearStartCal = Calendar.getInstance(locale);
-		this.financialYearStartCal.setTime(GenericDateUtil.parseDate(date));
+		this.financialYearStartCal.clear();
+		Matcher m;
+		if (date != null && (m = MONTH_DAY_PATTERN.matcher(date.trim())).matches()) {
+			setFinancialYearStart(Integer.parseInt(m.group(1)), Integer.parseInt(m.group(2)), date);
+		} else if (date != null && (m = DAY_MONTH_PATTERN.matcher(date.trim())).matches()) {
+			setFinancialYearStart(Integer.parseInt(m.group(2)), Integer.parseInt(m.group(1)), date);
+		} else {
+			this.financialYearStartCal.setTime(GenericDateUtil.parseDate(date));
+		}
 		this.finMonthOffset = financialYearStartCal.get(Calendar.MONTH);
+	}
+
+	private void setFinancialYearStart(int month, int day, String source) {
+		if (month < 1 || month > 12 || day < 1 || day > 31) {
+			throw new IllegalArgumentException("Invalid financial year start date: " + source);
+		}
+		// a leap year so that 02-29 is accepted
+		financialYearStartCal.set(2000, month - 1, day);
 	}
 	
 	private void setupEndCal(Date endDate) {
@@ -343,13 +370,8 @@ public class CalendarBuilder {
 	}
 	
 	public boolean isLastDayOfMonth() {
-		int month = getCurrentCalendarYear() + getCurrentMonth();
-		int tomorrowMonth = tomorrowCal.get(Calendar.YEAR) + tomorrowCal.get(Calendar.MONTH) + 1;
-		if (month < tomorrowMonth) {
-			return true;
-		} else {
-			return false;
-		}
+		checkInit();
+		return currentCal.get(Calendar.MONTH) != tomorrowCal.get(Calendar.MONTH);
 	}
 	
 }

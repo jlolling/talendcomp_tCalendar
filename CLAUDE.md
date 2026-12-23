@@ -2,8 +2,8 @@
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
-Talend component tCalendar: calendar utility.
-User-facing behaviour and parameters are described in the manuals in `doc/`.
+Talend component tCalendar: input component that produces the rows of a calendar (date dimension) table as its output flow, one row per day between a start date and an end date (or a number of years), with a fixed schema of date attributes (date as int key, week/month/quarter, localized names, fiscal year/month/quarter, ...). `CalendarBuilder` iterates the days and computes the attributes.
+User-facing behaviour and parameters are described in the manual `doc/tCalendar.md` (linked from the README).
 
 ## Build
 
@@ -12,7 +12,7 @@ mvn clean install                      # test, assemble component(s), copy them 
 mvn test -Dtest=SomeTest#someMethod   # single test class or method
 ```
 
-Java 8; `cimt-talendcomp-maven-plugin` 5.0: the components are assembled in the phase `install`, `mvn package` only builds the jar. `custom_component_folder` is defined in `~/.m2/settings.xml`.
+Java 17; `cimt-talendcomp-maven-plugin` 5.0: the components are assembled in the phase `install`, `mvn package` only builds the jar. `custom_component_folder` is defined in `~/.m2/settings.xml`.
 
 ## Structure
 
